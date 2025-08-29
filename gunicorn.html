@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>systemd .service — Syntax Highlight By Santo</title>
+    <style>
+        /* Light mode, crisp and readable */
+        :root {
+            --bg: #ffffff;
+            --card: #f6f8fa;
+            --border: #e5e7eb;
+            --text: #0f172a;
+            --muted: #667085;
+            --section: #7c3aed;
+            /* purple */
+            --key: #1d4ed8;
+            /* blue */
+            --value: #0f766e;
+            /* teal */
+            --string: #b91c1c;
+            /* red (quoted strings) */
+            --path: #b45309;
+            /* amber */
+            --num: #7c3aed;
+            /* purple (numbers) */
+            --comment: #94a3b8;
+            /* slate */
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: auto;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre;
+            /* preserve spaces */
+            tab-size: 2;
+        }
+
+        /* Syntax colors */
+        .section {
+            color: var(--section);
+            font-weight: 700
+        }
+
+        .comment {
+            color: var(--comment)
+        }
+
+        .key {
+            color: var(--key);
+            font-weight: 600
+        }
+
+        .eq {
+            color: #475569
+        }
+
+        .value {
+            color: var(--value)
+        }
+
+        .string {
+            color: var(--string)
+        }
+
+        .path {
+            color: var(--path)
+        }
+
+        .num {
+            color: var(--num)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <pre>
+<span class="comment"># /etc/systemd/system/fastapi.service</span>
+<span class="section">[Unit]</span>
+<span class="key">Description</span><span class="eq">=</span><span class="value">Gunicorn instance to serve FastAPI app</span>
+<span class="key">After</span><span class="eq">=</span><span class="value">network.target</span>
+
+<span class="section">[Service]</span>
+<span class="key">User</span><span class="eq">=</span><span class="value">www-data</span>
+<span class="key">Group</span><span class="eq">=</span><span class="value">www-data</span>
+<span class="key">WorkingDirectory</span><span class="eq">=</span><span class="path">/var/www/myfastapi</span>
+<span class="key">Environment</span><span class="eq">=</span><span class="string">"PATH=/var/www/myfastapi/venv/bin"</span>
+<span class="key">Environment</span><span class="eq">=</span><span class="string">"APP_ENV=production"</span>
+<span class="key">Environment</span><span class="eq">=</span><span class="string">"SECRET_KEY=supersecret"</span>
+
+<span class="key">ExecStart</span><span class="eq">=</span><span class="path">/var/www/myfastapi/venv/bin/gunicorn</span> \
+          <span class="value">-k</span> <span class="value">uvicorn.workers.UvicornWorker</span> \
+          <span class="value">-w</span> <span class="num">4</span> \
+          <span class="value">-b</span> <span class="value">0.0.0.0:8000</span> \
+          <span class="value">app.main:app</span> \
+          <span class="value">--timeout</span> <span class="num">120</span> \
+          <span class="value">--access-logfile</span> <span class="path">/var/log/fastapi/access.log</span> \
+          <span class="value">--error-logfile</span> <span class="path">/var/log/fastapi/error.log</span>
+
+<span class="key">Restart</span><span class="eq">=</span><span class="value">always</span>
+<span class="key">RestartSec</span><span class="eq">=</span><span class="num">3</span>
+
+<span class="section">[Install]</span>
+<span class="key">WantedBy</span><span class="eq">=</span><span class="value">multi-user.target</span>
+</pre>
+    </div>
+</body>
+
+</html>

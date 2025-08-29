@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced .gitignore Example</title>
+    <style>
+        body {
+            color: #d4d4d4;
+            /* font-family: "Fira Code", monospace; */
+            font-family: inherit;
+        }
+
+        pre {
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .pattern {
+            color: #569cd6;
+        }
+    </style>
+</head>
+
+<body>
+    <pre>
+<span class="comment"># Ignore directories</span>
+<span class="pattern">node_modules/</span>
+
+<span class="comment"># Ignore logs</span>
+<span class="pattern">*.log</span>
+
+<span class="comment"># Ignore environment files</span>
+<span class="pattern">.env</span>
+
+<span class="comment"># Ignore editor configs</span>
+<span class="pattern">.vscode/</span>
+
+<span class="comment"># Ignore sensitive files</span>
+<span class="pattern">secrets.json</span>
+</pre>
+</body>
+
+</html>

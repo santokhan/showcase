@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGINX Config Example</title>
+    <style>
+        body {
+            color: #d4d4d4;
+            font-family: inherit;
+        }
+
+        pre {
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .directive {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .value {
+            color: #ce9178;
+        }
+
+        .variable {
+            color: #9cdcfe;
+        }
+
+        .punctuation {
+            color: #d4d4d4;
+        }
+    </style>
+</head>
+
+<body>
+    <pre>
+<span class="comment"># Advanced NGINX: Reverse proxy, caching, gzip, and security headers</span>
+
+<span class="directive">user</span> www-data;
+<span class="directive">worker_processes</span> auto;
+<span class="directive">pid</span> /run/nginx.pid;
+<span class="directive">include</span> /etc/nginx/modules-enabled/*.conf;
+
+<span class="directive">events</span> {
+    <span class="directive">worker_connections</span> <span class="value">1024</span>;
+}
+
+<span class="directive">http</span> {
+    <span class="directive">sendfile</span> on;
+    <span class="directive">tcp_nopush</span> on;
+    <span class="directive">tcp_nodelay</span> on;
+    <span class="directive">keepalive_timeout</span> <span class="value">65</span>;
+    <span class="directive">types_hash_max_size</span> <span class="value">2048</span>;
+
+    <span class="directive">include</span> /etc/nginx/mime.types;
+    <span class="directive">default_type</span> application/octet-stream;
+
+    <span class="comment"># Gzip compression</span>
+    <span class="directive">gzip</span> on;
+    <span class="directive">gzip_disable</span> "msie6";
+    <span class="directive">gzip_vary</span> on;
+    <span class="directive">gzip_proxied</span> any;
+    <span class="directive">gzip_comp_level</span> <span class="value">6</span>;
+    <span class="directive">gzip_types</span> text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+
+    <span class="comment"># Logging</span>
+    <span class="directive">access_log</span> /var/log/nginx/access.log;
+    <span class="directive">error_log</span> /var/log/nginx/error.log;
+
+    <span class="comment"># Security headers</span>
+    <span class="directive">add_header</span> X-Frame-Options "SAMEORIGIN";
+    <span class="directive">add_header</span> X-Content-Type-Options "nosniff";
+    <span class="directive">add_header</span> X-XSS-Protection "1; mode=block";
+
+    <span class="comment"># Server block</span>
+    <span class="directive">server</span> {
+        <span class="directive">listen</span> <span class="value">80</span> default_server;
+        <span class="directive">server_name</span> example.com www.example.com;
+
+        <span class="directive">root</span> /var/www/html;
+        <span class="directive">index</span> index.html index.htm index.nginx-debian.html;
+
+        <span class="directive">location</span> / {
+            <span class="directive">try_files</span> $uri $uri/ =404;
+        }
+
+        <span class="comment"># Reverse proxy for API</span>
+        <span class="directive">location</span> /api/ {
+            <span class="directive">proxy_pass</span> http://127.0.0.1:3000/;
+            <span class="directive">proxy_set_header</span> Host $host;
+            <span class="directive">proxy_set_header</span> X-Real-IP $remote_addr;
+            <span class="directive">proxy_set_header</span> X-Forwarded-For $proxy_add_x_forwarded_for;
+            <span class="directive">proxy_set_header</span> X-Forwarded-Proto $scheme;
+        }
+
+        <span class="comment"># Error pages</span>
+        <span class="directive">error_page</span> 404 /404.html;
+        <span class="directive">location</span> = /404.html {
+            internal;
+        }
+
+        <span class="directive">error_page</span> 500 502 503 504 /50x.html;
+        <span class="directive">location</span> = /50x.html {
+            internal;
+        }
+    }
+}
+</pre>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlighted Docker Compose (YAML) By Santo</title>
+    <style>
+        body {
+            color: #d4d4d4;
+            font-family: monospace;
+        }
+
+        pre {
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .key {
+            color: #9cdcfe;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .boolean {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .reserved {
+            color: #dcdcaa;
+            font-weight: bold;
+        }
+
+        .punctuation {
+            color: #d4d4d4;
+        }
+    </style>
+</head>
+
+<body>
+    <pre>
+<span class="comment"># Example Docker Compose file</span>
+<span class="key">version</span><span class="punctuation">:</span> <span class="string">"3.8"</span>
+
+<span class="key">services</span><span class="punctuation">:</span>
+  <span class="key">web</span><span class="punctuation">:</span>
+    <span class="key">image</span><span class="punctuation">:</span> <span class="string">"nginx:alpine"</span>
+    <span class="key">ports</span><span class="punctuation">:</span>
+      - <span class="string">"8080:80"</span>
+    <span class="key">volumes</span><span class="punctuation">:</span>
+      - <span class="string">"./html:/usr/share/nginx/html"</span>
+    <span class="key">environment</span><span class="punctuation">:</span>
+      <span class="key">NGINX_PORT</span><span class="punctuation">:</span> <span class="number">80</span>
+
+  <span class="key">db</span><span class="punctuation">:</span>
+    <span class="key">image</span><span class="punctuation">:</span> <span class="string">"postgres:14"</span>
+    <span class="key">restart</span><span class="punctuation">:</span> <span class="reserved">always</span>
+    <span class="key">environment</span><span class="punctuation">:</span>
+      <span class="key">POSTGRES_USER</span><span class="punctuation">:</span> <span class="string">"admin"</span>
+      <span class="key">POSTGRES_PASSWORD</span><span class="punctuation">:</span> <span class="string">"secret"</span>
+      <span class="key">POSTGRES_DB</span><span class="punctuation">:</span> <span class="string">"app_db"</span>
+</pre>
+</body>
+
+</html>

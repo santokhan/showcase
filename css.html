@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Example By Santo</title>
+    <style>
+        body {
+            color: #d4d4d4;
+            /* font-family: "Fira Code", monospace; */
+            font-family: inherit;
+        }
+
+        pre {
+            /* background-color: #2d2d2d; */
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .selector {
+            color: #dcdcaa;
+            font-weight: bold;
+        }
+
+        .property {
+            color: #9cdcfe;
+        }
+
+        .value {
+            color: #ce9178;
+        }
+
+        .function {
+            color: #d16969;
+        }
+    </style>
+</head>
+
+<body>
+    <pre>
+<span class="comment">/* Advanced CSS: Variables, animations, grid, and pseudo-classes */</span>
+
+<span class="selector">:root</span> {
+    <span class="property">--primary-color</span>: <span class="value">#4ec9b0</span>;
+    <span class="property">--secondary-color</span>: <span class="value">#569cd6</span>;
+    <span class="property">--bg-color</span>: <span class="value">#1e1e1e</span>;
+    <span class="property">--text-color</span>: <span class="value">#d4d4d4</span>;
+    <span class="property">--highlight-color</span>: <span class="value">#ce9178</span>;
+}
+
+<span class="selector">body</span> {
+    <span class="property">background-color</span>: <span class="value">var(--bg-color)</span>;
+    <span class="property">color</span>: <span class="value">var(--text-color)</span>;
+    <span class="property">font-family</span>: <span class="value">"Fira Code", monospace</span>;
+    <span class="property">display</span>: <span class="value">flex</span>;
+    <span class="property">justify-content</span>: <span class="value">center</span>;
+    <span class="property">align-items</span>: <span class="value">center</span>;
+    <span class="property">height</span>: <span class="value">100vh</span>;
+    <span class="property">margin</span>: <span class="value">0</span>;
+}
+
+<span class="selector">button</span> {
+    <span class="property">background</span>: <span class="value">var(--primary-color)</span>;
+    <span class="property">border</span>: <span class="value">2px solid var(--secondary-color)</span>;
+    <span class="property">color</span>: <span class="value">var(--text-color)</span>;
+    <span class="property">padding</span>: <span class="value">12px 24px</span>;
+    <span class="property">font-size</span>: <span class="value">18px</span>;
+    <span class="property">border-radius</span>: <span class="value">8px</span>;
+    <span class="property">cursor</span>: <span class="value">pointer</span>;
+    <span class="property">transition</span>: <span class="value">all 0.3s ease</span>;
+}
+
+<span class="selector">button:hover</span> {
+    <span class="property">background</span>: <span class="value">var(--secondary-color)</span>;
+    <span class="property">transform</span>: <span class="value">scale(1.1)</span>;
+}
+
+<span class="selector">@keyframes pulse</span> {
+    <span class="property">0%</span> { <span class="property">transform</span>: <span class="value">scale(1)</span>; <span class="property">box-shadow</span>: <span class="value">0 0 0 rgba(78, 201, 176, 0.7)</span>;}
+    <span class="property">50%</span> { <span class="property">transform</span>: <span class="value">scale(1.05)</span>; <span class="property">box-shadow</span>: <span class="value">0 0 20px rgba(78, 201, 176, 0.7)</span>;}
+    <span class="property">100%</span> { <span class="property">transform</span>: <span class="value">scale(1)</span>; <span class="property">box-shadow</span>: <span class="value">0 0 0 rgba(78, 201, 176, 0.7)</span>;}
+}
+
+<span class="selector">button:active</span> {
+    <span class="property">animation</span>: <span class="value">pulse 0.6s ease-in-out</span>;
+}
+</pre>
+
+</body>
+
+</html>

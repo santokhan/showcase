@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlighted SQL Code By Santo</title>
+    <style>
+        body {
+            color: #d4d4d4;
+            /* font-family: "Fira Code", monospace; */
+            font-family: inherit;
+        }
+
+        pre {
+            /* background-color: #2d2d2d; */
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .operator {
+            color: #d4d4d4;
+        }
+
+        .punctuation {
+            color: #d4d4d4;
+        }
+
+        .column {
+            color: #9cdcfe;
+        }
+
+        .table {
+            color: #4ec9b0;
+        }
+    </style>
+</head>
+
+<body>
+    <pre>
+<span class="comment">-- Advanced SQL: Window functions, CTEs, and conditional aggregation</span>
+
+<span class="keyword">WITH</span> <span class="table">SalesCTE</span> AS (
+    <span class="keyword">SELECT</span>
+        <span class="column">SalesPersonID</span>,
+        <span class="column">Region</span>,
+        <span class="keyword">SUM</span>(<span class="column">SalesAmount</span>) AS <span class="column">TotalSales</span>,
+        <span class="keyword">ROW_NUMBER</span>() <span class="keyword">OVER</span> (<span class="keyword">PARTITION BY</span> <span class="column">Region</span> <span class="keyword">ORDER BY</span> <span class="keyword">SUM</span>(<span class="column">SalesAmount</span>) <span class="keyword">DESC</span>) AS <span class="column">RankInRegion</span>
+    <span class="keyword">FROM</span> <span class="table">Sales</span>
+    <span class="keyword">WHERE</span> <span class="column">SaleDate</span> >= <span class="string">'2025-01-01'</span>
+    <span class="keyword">GROUP BY</span> <span class="column">SalesPersonID</span>, <span class="column">Region</span>
+)
+<span class="keyword">SELECT</span>
+    <span class="column">SalesPersonID</span>,
+    <span class="column">Region</span>,
+    <span class="column">TotalSales</span>,
+    <span class="keyword">CASE</span>
+        <span class="keyword">WHEN</span> <span class="column">TotalSales</span> &gt; <span class="number">100000</span> <span class="keyword">THEN</span> <span class="string">'Top Seller'</span>
+        <span class="keyword">ELSE</span> <span class="string">'Regular Seller'</span>
+    <span class="keyword">END</span> AS <span class="column">SellerCategory</span>
+<span class="keyword">FROM</span> <span class="table">SalesCTE</span>
+<span class="keyword">WHERE</span> <span class="column">RankInRegion</span> &lt;= <span class="number">3</span>
+<span class="keyword">ORDER BY</span> <span class="column">Region</span>, <span class="column">TotalSales</span> <span class="keyword">DESC</span>;
+</pre>
+
+</body>
+
+</html>

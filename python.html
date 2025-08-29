@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlighted Python Code By Santo</title>
+    <style>
+        body {
+            color: #d4d4d4;
+            /* font-family: "Fira Code", monospace; */
+            font-family: inherit;
+        }
+
+        pre {
+            /* background-color: #2d2d2d; */
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .operator {
+            color: #d4d4d4;
+        }
+
+        .punctuation {
+            color: #d4d4d4;
+        }
+    </style>
+</head>
+
+<body>
+    <pre>
+<span class="comment"># Advanced Python: Async generator + closures + functional programming</span>
+
+<span class="keyword">import</span> asyncio
+
+<span class="comment"># Closure for delay</span>
+<span class="keyword">def</span> <span class="function">create_delay</span>(ms):
+    <span class="keyword">async</span> <span class="keyword">def</span> <span class="function">delay</span>():
+        <span class="keyword">await</span> <span class="function">asyncio.sleep</span>(ms / <span class="number">1000</span>)
+    <span class="keyword">return</span> <span class="function">delay</span>
+
+<span class="comment"># Async generator</span>
+<span class="keyword">async</span> <span class="keyword">def</span> <span class="function">async_number_generator</span>(limit, delay_ms):
+    <span class="keyword">wait</span> = <span class="function">create_delay</span>(delay_ms)
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, limit + <span class="number">1</span>):
+        <span class="keyword">await</span> <span class="keyword">wait</span>()
+        <span class="keyword">yield</span> i
+
+<span class="comment"># Functional utility</span>
+<span class="keyword">async</span> <span class="keyword">def</span> <span class="function">async_map</span>(generator, fn):
+    <span class="keyword">results</span> = []
+    <span class="keyword">async for</span> value <span class="keyword">in</span> generator:
+        <span class="keyword">results</span>.append(fn(value))
+    <span class="keyword">return</span> <span class="keyword">results</span>
+
+<span class="comment"># Using the async generator</span>
+<span class="keyword">async</span> <span class="keyword">def</span> <span class="function">main</span>():
+    <span class="keyword">gen</span> = <span class="function">async_number_generator</span>(<span class="number">5</span>, <span class="number">500</span>)
+    <span class="keyword">squared_numbers</span> = <span class="keyword">await</span> <span class="function">async_map</span>(<span class="keyword">gen</span>, <span class="keyword">lambda</span> x: x * x)
+    <span class="function">print</span>(<span class="keyword">squared_numbers</span>) <span class="comment"># [1, 4, 9, 16, 25]</span>
+
+<span class="function">asyncio.run</span>(<span class="function">main</span>())
+</pre>
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlighted JavaScript Code By Santo</title>
+    <style>
+        body {
+            color: #d4d4d4;
+        }
+
+        pre {
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .operator {
+            color: #d4d4d4;
+        }
+
+        .punctuation {
+            color: #d4d4d4;
+        }
+    </style>
+</head>
+
+<body>
+    <pre>
+<span class="comment">// Advanced JavaScript: Async generator + closures + functional programming</span>
+
+<span class="comment">// A function that returns a closure to create a delay</span>
+<span class="keyword">const</span> <span class="function">createDelay</span> = (<span class="keyword">ms</span>) => () =&gt; <span class="keyword">new</span> <span class="keyword">Promise</span>(<span class="keyword">resolve</span> =&gt; <span class="function">setTimeout</span>(<span class="keyword">resolve</span>, <span class="keyword">ms</span>));
+
+<span class="comment">// Async generator that yields numbers with a delay</span>
+<span class="keyword">async</span> <span class="keyword">function*</span> <span class="function">asyncNumberGenerator</span>(<span class="keyword">limit</span>, <span class="keyword">delay</span>) {
+    <span class="keyword">const</span> <span class="keyword">wait</span> = <span class="function">createDelay</span>(<span class="keyword">delay</span>); <span class="comment">// closure</span>
+    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i &lt;= <span class="keyword">limit</span>; i++) {
+        <span class="keyword">await</span> <span class="keyword">wait</span>(); <span class="comment">// pause asynchronously</span>
+        <span class="keyword">yield</span> i;
+    }
+}
+
+<span class="comment">// Functional utility: map over async generator</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">asyncMap</span>(<span class="keyword">generator</span>, <span class="keyword">fn</span>) {
+    <span class="keyword">const</span> <span class="keyword">results</span> = [];
+    <span class="keyword">for await</span> (<span class="keyword">const</span> <span class="keyword">value</span> of <span class="keyword">generator</span>) {
+        <span class="keyword">results</span>.push(<span class="keyword">fn</span>(<span class="keyword">value</span>));
+    }
+    <span class="keyword">return</span> <span class="keyword">results</span>;
+}
+
+<span class="comment">// Using the async generator</span>
+(<span class="keyword">async</span> () =&gt; {
+    <span class="keyword">const</span> <span class="keyword">gen</span> = <span class="function">asyncNumberGenerator</span>(<span class="number">5</span>, <span class="number">500</span>); <span class="comment">// yield numbers 1 to 5 with 500ms delay</span>
+    <span class="keyword">const</span> <span class="keyword">squaredNumbers</span> = <span class="keyword">await</span> <span class="function">asyncMap</span>(<span class="keyword">gen</span>, x =&gt; x * x); <span class="comment">// square each number</span>
+    <span class="function">console</span>.log(<span class="keyword">squaredNumbers</span>); <span class="comment">// [1, 4, 9, 16, 25]</span>
+})();
+</pre>
+
+</body>
+
+</html>
